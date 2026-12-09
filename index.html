@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SBA Fall 2026</title>
+<meta name="claude:search" content="An interactive web edition of a business school's Fall 2026 newsletter, styled like a product launch page. Readers scroll through a year counter, a numbers grid, award cards that open into detail sheets, a photo carousel, a filterable archive of community impact stories, and an event countdown. Also called a digital newsletter, e-newsletter, or school news microsite.">
+<meta name="description" content="Fall 2026 news from the Gonzaga University School of Business Administration, with stories from the SBA Societal Impact record.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+/* Photo fallback chain: local assets/ file, then gonzaga.edu, then a drawn placeholder. */
+function imgFail(el){var alt=el.getAttribute('data-alt');if(alt&&el.src.indexOf(alt)<0){el.src=alt;return;}el.parentNode.classList.add('noimg');el.remove();}
+</script>
+<style>
+/*
+VOICE    Calm, confident launch-page voice. Short headlines with periods, plain sentences.
+IDEA     A product keynote page for a semester: one scroll-driven moment, then tiles you open.
+PICTURE  A year counter that runs from 1953 to 2028 as you scroll, pinned on black.
+COLOUR   Black and Gonzaga navy bands, near-white light bands, one red for the few things that matter.
+TYPE     SF Pro where the reader has it, Inter elsewhere. Tight display, quiet body. LAYOUT 980px reading width, 1240px tiles.
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfbfd,#000);--alt:light-dark(#f5f5f7,#101012);--card:light-dark(#fff,#1c1c1e);
+--ink:light-dark(#1d1d1f,#f5f5f7);--mute:light-dark(#6e6e73,#a1a1a6);--line:light-dark(#d2d2d7,#38383a);
+--navy:#041e42;--red:#c8102e;--link:light-dark(#0066cc,#2997ff);
+--sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter","Helvetica Neue",Arial,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:60px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--sans);letter-spacing:-.01em;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.025em;text-wrap:balance;line-height:1.06}
+p{margin:0 0 1em}a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px;border-radius:6px}
+.wrap{max-width:980px;margin:0 auto;padding:0 22px}.wide{max-width:1240px;margin:0 auto;padding:0 22px}
+.band{padding:clamp(72px,10vw,140px) 0}
+.dark{background:#000;color:#f5f5f7;--mute:#a1a1a6;--card:#1c1c1e;--line:#38383a;--link:#2997ff;color-scheme:dark}
+.navyb{background:var(--navy);color:#f5f5f7;--mute:#b4bdd0;--card:rgba(255,255,255,.07);--line:rgba(255,255,255,.16);--link:#8fc1ff;color-scheme:dark}
+.altb{background:var(--alt)}
+.h-xl{font-size:clamp(48px,9vw,112px);line-height:1}.h-l{font-size:clamp(36px,6vw,64px)}.h-m{font-size:clamp(26px,3.4vw,40px)}
+.lede{font-size:clamp(19px,2.2vw,24px);line-height:1.35;color:var(--mute);font-weight:500;max-width:34em}
+.small{font-size:14px;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 22px;border-radius:980px;background:var(--link);color:#fff;font-weight:500;border:0;font:500 17px var(--sans);cursor:pointer}
+.btn:hover{text-decoration:none;filter:brightness(1.08)}.btn.ghost{background:transparent;color:var(--link);box-shadow:inset 0 0 0 1px var(--link)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:50;background:light-dark(rgba(251,251,253,.78),rgba(22,22,23,.78));backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid light-dark(rgba(0,0,0,.08),rgba(255,255,255,.1))}
+.nav .wide{display:flex;align-items:center;gap:20px;height:52px}
+.brand{font-weight:600;font-size:15px;color:var(--ink);white-space:nowrap}.brand b{color:var(--red);font-weight:700}
+.nav ul{display:flex;gap:22px;list-style:none;margin:0 0 0 auto;padding:0;overflow-x:auto;scrollbar-width:none}
+.nav ul a{font-size:13px;color:var(--ink);opacity:.8;white-space:nowrap;display:block;padding:15px 0}.nav ul a:hover,.nav ul a.on{opacity:1;text-decoration:none}
+.nav ul a.on{box-shadow:inset 0 -2px 0 var(--ink)}
+.nav .btn{min-height:30px;padding:0 14px;font-size:13px;white-space:nowrap}
+@media(max-width:760px){.nav .btn{display:none}.nav ul{gap:16px}.brand span{display:none}}
+</style>
+<nav class="nav" aria-label="Sections"><div class="wide">
+<a class="brand" href="#top"><b>GU</b> <span>School of Business Administration</span></a>
+<ul>
+<li><a href="#letter">Dean</a></li><li><a href="#numbers">Numbers</a></li><li><a href="#excellence">Excellence</a></li><li><a href="#engagement">Engagement</a></li><li><a href="#inspiration">Inspiration</a></li><li><a href="#impact">Impact</a></li><li><a href="#events">Events</a></li>
+</ul>
+<a class="btn" href="https://www.gonzaga.edu/school-of-business-administration/news-events/econ-symp">Symposium tickets</a>
+</div></nav>
+
+<style>
+.hero{position:relative;min-height:calc(100svh - 52px);display:grid;place-items:center;text-align:center;overflow:hidden;background:#000;color:#f5f5f7}
+.hero::before{content:"";position:absolute;inset:-20%;background:radial-gradient(40% 35% at 50% 62%,rgba(40,90,200,.55),transparent 70%),radial-gradient(30% 25% at 62% 70%,rgba(200,16,46,.35),transparent 70%);filter:blur(10px);animation:glow 9s ease-in-out infinite alternate}
+@keyframes glow{to{transform:translateY(-4%) scale(1.06)}}
+.hero>div{position:relative;padding:60px 22px}
+.hero .k{font-size:clamp(17px,2vw,21px);font-weight:600;color:#a1a1a6;margin-bottom:14px}
+.hero h1{font-size:clamp(76px,17vw,220px);letter-spacing:-.05em;line-height:.92;background:linear-gradient(180deg,#fff 30%,#9aa9c7);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:clamp(19px,2.4vw,26px);color:#d2d2d7;max-width:24em;margin:22px auto 34px;font-weight:500;line-height:1.3}
+.cue{display:block;margin-top:46px;font-size:13px;color:#86868b}
+</style>
+<header class="hero" id="top"><div>
+<div class="k">Gonzaga University School of Business Administration</div>
+<h1>Fall 2026.</h1>
+<p>A semester of national finals, new leadership roles, and 75 years of Zags in business.</p>
+<a class="btn" href="#letter">Start reading</a>
+<span class="cue">Scroll</span>
+</div></header>
+
+<style>
+.scrub{height:280vh;background:#000;color:#f5f5f7}
+.pin{position:sticky;top:52px;height:calc(100svh - 52px);display:grid;place-items:center;text-align:center;overflow:hidden}
+.year{font-size:clamp(110px,26vw,340px);font-weight:800;letter-spacing:-.06em;line-height:.9;font-variant-numeric:tabular-nums;color:#fff}
+.track{width:min(560px,80vw);height:4px;background:#2c2c2e;border-radius:4px;margin:28px auto 34px;position:relative}
+.track i{position:absolute;inset:0 auto 0 0;width:0;background:linear-gradient(90deg,#2b6cd9,var(--red));border-radius:4px}
+.track span{position:absolute;top:14px;font-size:13px;color:#86868b}.track span:nth-of-type(1){left:0}.track span:nth-of-type(2){right:0}
+.lines{position:relative;height:5.4em;width:min(720px,88vw);margin:0 auto;font-size:clamp(20px,2.6vw,30px);font-weight:600;line-height:1.25}
+.lines p{position:absolute;inset:0;margin:0;opacity:0;transform:translateY(12px);transition:opacity .5s,transform .5s;color:#f5f5f7}
+.lines p.on{opacity:1;transform:none}.lines em{font-style:normal;color:#86868b}
+.static .scrub{height:auto}.static .pin{position:static;height:auto;padding:90px 0}.static .lines{height:auto}.static .lines p{position:static;opacity:1;transform:none;margin-bottom:18px}
+</style>
+<section class="scrub" aria-label="From 1953 to 2028"><div class="pin"><div>
+<div class="year" id="year" aria-hidden="true">1953</div>
+<div class="track" aria-hidden="true"><i id="bar"></i><span>1953</span><span>2028</span></div>
+<div class="lines" id="lines">
+<p class="on">Wil Loeken graduated in 1953. <em>He built a career at Boeing and supported Gonzaga for the rest of his life.</em></p>
+<p>This fall, Dean Ken Anderson met a student who will graduate in 2028. <em>The plan is a career in finance.</em></p>
+<p>Seventy-five years apart. <em>The same Gonzaga values, the same commitment to business excellence.</em></p>
+</div>
+</div></div></section>
+
+<style>
+.letter{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,90px);align-items:start}
+.pull{font-size:clamp(26px,3vw,38px);font-weight:700;letter-spacing:-.025em;line-height:1.12;position:sticky;top:110px}
+.pull small{display:block;margin-top:22px;font-size:16px;font-weight:500;color:var(--mute);letter-spacing:0}
+.more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s ease}.more>div{overflow:hidden}.more.open{grid-template-rows:1fr}
+.link{background:none;border:0;padding:8px 0;color:var(--link);font:500 17px var(--sans);cursor:pointer;min-height:44px}
+.sig{margin-top:18px;font-weight:600}.sig span{display:block;font-weight:400;color:var(--mute);font-size:15px}
+@media(max-width:800px){.letter{grid-template-columns:1fr}.pull{position:static}}
+</style>
+<section class="band" id="letter"><div class="wrap letter">
+<div class="pull">“From the Class of 1953 to the Class of 2028, the School of Business Administration continues to prepare leaders who make a meaningful impact.”<small>Ken Anderson, Dean</small></div>
+<div>
+<h2 class="h-m" style="margin-bottom:22px">A message from the dean.</h2>
+<p>As we conclude the Fall 2026 semester, I am proud to share some of the many accomplishments and milestones that reflect the strength of the Gonzaga School of Business Administration community.</p>
+<p>This semester, our students excelled in national competitions, engaged with business leaders from around the world, and gained valuable hands-on learning experiences. Our faculty earned recognition for their scholarship, leadership, and service, while our alumni continued to make significant contributions across industries and communities.</p>
+<div class="more" id="more"><div>
+<p>Together, these achievements demonstrate the impact of a Gonzaga business education and the enduring connections that unite our students, graduates, faculty, and staff.</p>
+<p>A few weeks ago, we said goodbye to a remarkable Zag, Wil Loeken (’53). Following graduation from Gonzaga, Wil built a distinguished career with Boeing and remained a devoted supporter of the university throughout his life. Shortly afterward, I met with a current SBA student preparing to graduate in 2028 and begin a career in finance. Those two individuals, separated by 75 years, are connected by the same Gonzaga values and the same commitment to business excellence.</p>
+<p>From the Class of 1953 to the Class of 2028, the School of Business Administration continues to prepare leaders who make a meaningful impact in their professions, organizations, and communities.</p>
+<p>The stories that follow highlight just a few examples of that impact. Thank you for your continued support of the School of Business Administration and for helping us advance our mission of developing ethical, innovative, and compassionate business leaders.</p>
+<p>I hope you enjoy reading about the many accomplishments of our students, faculty, staff, and alumni this semester.</p>
+<p>Go Zags!</p>
+</div></div>
+<button class="link" id="moreBtn" aria-expanded="false" aria-controls="more">Read the full letter</button>
+<div class="sig">Ken Anderson<span>Dean, School of Business Administration, Gonzaga University</span></div>
+</div>
+</div></section>
+
+<style>
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:48px}
+.tile{background:var(--card);border-radius:28px;padding:30px 28px;display:flex;flex-direction:column;justify-content:space-between;min-height:220px;grid-column:span 2}
+.tile.w3{grid-column:span 3}.tile.w4{grid-column:span 4}
+.tile .n{font-size:clamp(56px,7vw,88px);font-weight:800;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums}
+.tile .n sup{font-size:.42em;vertical-align:.95em;margin-left:2px;letter-spacing:0}
+.tile p{margin:14px 0 0;font-size:17px;color:var(--mute);line-height:1.35}.tile p b{color:#f5f5f7;font-weight:600}
+.tile.red .n{color:#ff4d63}.tile.blue .n{background:linear-gradient(90deg,#6aa8ff,#b9d4ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+@media(max-width:900px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.tile,.tile.w3,.tile.w4{grid-column:span 1}.tile.w4{grid-column:span 2}}
+@media(max-width:520px){.bento{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tile{grid-column:span 1;min-height:0;padding:22px 20px;border-radius:22px}.tile.w3,.tile.w4{grid-column:span 2}.tile .n{font-size:46px}.tile p{font-size:15px}}
+</style>
+<section class="band dark" id="numbers"><div class="wide">
+<h2 class="h-l">The semester in numbers.</h2>
+<p class="lede" style="margin-top:14px">Each figure comes from the Fall 2026 newsletter.</p>
+<div class="bento">
+<div class="tile w4 blue"><div class="n" data-count="22">22</div><p><b>Students on the New York Trek.</b> They visited employers in finance, capital markets, marketing, advertising, and creative work with staff from Career &amp; Professional Development and Alumni Relations.</p></div>
+<div class="tile"><div class="n" data-count="15">15</div><p><b>Employers</b> visited in New York.</p></div>
+<div class="tile"><div class="n" data-count="50">50<sup>+</sup></div><p><b>Alumni</b> met through New York networking events.</p></div>
+<div class="tile"><div class="n" data-count="20">20</div><p><b>Firms and organizations</b> at the Beta Alpha Psi Accounting Career Fair, approximately.</p></div>
+<div class="tile red"><div class="n">2nd</div><p><b>Place overall</b> at the Inland Northwest Venture Capital Competition, plus an Honorable Mention for Best Valuation Method.</p></div>
+<div class="tile w3"><div class="n" data-count="75">75</div><p><b>Years</b> between Wil Loeken (’53) and the Class of 2028.</p></div>
+<div class="tile w3"><div class="n">Gold</div><p><b>Designation for Beta Alpha Psi.</b> The Iota Delta Chapter earned it for operating excellence in 2025-26.</p></div>
+</div>
+</div></section>
+
+<style>
+.seg{display:inline-flex;background:light-dark(#e8e8ed,#2c2c2e);border-radius:980px;padding:3px;gap:2px;margin:34px 0 28px;max-width:100%;overflow-x:auto}
+.seg button{border:0;background:none;font:500 15px var(--sans);color:var(--ink);padding:0 18px;min-height:38px;border-radius:980px;cursor:pointer;white-space:nowrap}
+.seg button[aria-selected=true]{background:var(--card);box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.navyb .seg{background:rgba(255,255,255,.1)}.navyb .seg button{color:#f5f5f7}.navyb .seg button[aria-selected=true]{background:rgba(255,255,255,.2)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px}
+.card{position:relative;background:var(--card);border-radius:24px;padding:26px 26px 70px;min-height:230px;text-align:left;border:0;font:inherit;color:inherit;cursor:pointer;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.card:hover{transform:scale(1.015)}
+.card .who{font-size:14px;font-weight:600;color:var(--mute);margin-bottom:10px}
+.card h3{font-size:22px;line-height:1.18;letter-spacing:-.02em}
+.card .plus{position:absolute;right:20px;bottom:20px;width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:22px;font-weight:400;line-height:1}
+</style>
+<section class="band" id="excellence"><div class="wide">
+<h2 class="h-l">Academic excellence.</h2>
+<p class="lede" style="margin-top:14px">National finals, state appointments, and research awards. Open any card for the full story.</p>
+<div class="seg" role="tablist" id="exSeg">
+<button role="tab" aria-selected="true" data-f="all">All</button><button role="tab" aria-selected="false" data-f="Students">Students</button><button role="tab" aria-selected="false" data-f="Faculty">Faculty</button><button role="tab" aria-selected="false" data-f="Alumni">Alumni</button>
+</div>
+<div class="cards" id="exCards"></div>
+</div></section>
+
+<style>
+.rail{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:8px max(22px,calc((100vw - 1196px)/2)) 24px;margin-top:44px;scroll-padding:0 max(22px,calc((100vw - 1196px)/2))}
+.rail::-webkit-scrollbar{display:none}
+.slide{flex:0 0 min(420px,84vw);scroll-snap-align:start;background:var(--card);border-radius:28px;overflow:hidden;display:flex;flex-direction:column}
+.ph{aspect-ratio:16/10;background:#1c1c1e;position:relative;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph.noimg{background:radial-gradient(120% 90% at 20% 10%,var(--g1,#2b6cd9),transparent 60%),radial-gradient(90% 80% at 90% 100%,var(--g2,#c8102e),transparent 60%),#0b1630}
+.ph.noimg::after{content:attr(data-glyph);position:absolute;inset:0;display:grid;place-items:center;font-size:64px;font-weight:800;letter-spacing:-.04em;color:rgba(255,255,255,.9)}
+.slide .tx{padding:24px 26px 28px}.slide h3{font-size:22px;margin-bottom:8px;letter-spacing:-.02em}.slide p{color:var(--mute);margin:0;font-size:16px}
+.paddles{display:flex;gap:12px;justify-content:flex-end;max-width:1240px;margin:0 auto;padding:0 22px}
+.paddles button{width:44px;height:44px;border-radius:50%;border:0;background:light-dark(#e8e8ed,#333336);color:var(--ink);font-size:20px;cursor:pointer}
+.paddles button:disabled{opacity:.35;cursor:default}
+</style>
+<section class="band altb" id="engagement">
+<div class="wide"><h2 class="h-l">Engagement.</h2>
+<p class="lede" style="margin-top:14px">Students met employers, alumni, and regents on campus and across the country.</p></div>
+<div class="rail" id="rail" tabindex="0" aria-label="Engagement stories, use arrow keys to move"></div>
+<div class="paddles"><button id="prev" aria-label="Previous story">‹</button><button id="next" aria-label="Next story">›</button></div>
+</section>
+
+<style>
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:44px}
+.panel{border-radius:28px;overflow:hidden;background:var(--card);display:flex;flex-direction:column}
+.panel .ph{aspect-ratio:4/3}
+.panel .tx{padding:28px}.panel h3{font-size:clamp(24px,2.6vw,32px);margin-bottom:10px}.panel p{color:var(--mute);margin:0}
+@media(max-width:760px){.split{grid-template-columns:1fr}}
+</style>
+<section class="band dark" id="inspiration"><div class="wide">
+<h2 class="h-l">Inspiration.</h2>
+<p class="lede" style="margin-top:14px">Faculty and students showed up for the community and for each other.</p>
+<div class="split">
+<article class="panel"><div class="ph" data-glyph="Walk" style="--g1:#7b3fe4;--g2:#2b6cd9"><img src="assets/walk-for-parkinsons.png" data-alt="https://www.gonzaga.edu/__data/assets/image/0023/454118/Walk-for-Parkinsons.png" onerror="imgFail(this)" alt="SBA members in purple Team Parkinson's shirts gather at a community walk" loading="lazy"></div>
+<div class="tx"><h3>Walk for Parkinson’s.</h3><p>SBA faculty joined the Northwest Parkinson’s Foundation Walk for Parkinson’s in support of colleagues and the wider community.</p></div></article>
+<article class="panel"><div class="ph" data-glyph="Made in WA" style="--g1:#0b8a5f;--g2:#2b6cd9"></div>
+<div class="tx"><h3>Manufacturing Week Bus Tour.</h3><p>The Association of Washington Business tour stopped on campus. Students met industry leaders, signed the bus, and showed what Gonzaga talent brings to the state’s manufacturers.</p></div></article>
+</div>
+</div></section>
+
+<style>
+.tools{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:34px 0 26px}
+.tools .seg{margin:0}
+.search{flex:1 1 240px;max-width:340px;position:relative}
+.search input{width:100%;min-height:40px;border-radius:980px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:16px var(--sans);padding:0 16px 0 40px}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:16px;height:16px;stroke:var(--mute)}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
+.item{background:var(--card);border-radius:22px;padding:24px 26px}
+.item .when{font-size:13px;font-weight:600;color:var(--mute);margin-bottom:8px}
+.item h3{font-size:20px;letter-spacing:-.015em;margin-bottom:8px;line-height:1.2}
+.item p{margin:0;color:var(--mute);font-size:16px}
+.empty{padding:40px 0;color:var(--mute)}
+.ranks{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-bottom:16px}
+.rk{background:var(--card);border-radius:22px;padding:26px}
+.rk .big{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:16px}
+.rk .big div{font-size:clamp(34px,4vw,48px);font-weight:800;letter-spacing:-.04em;line-height:1}
+.rk .big span{display:block;font-size:13px;font-weight:500;color:var(--mute);letter-spacing:0;margin-top:6px}
+.fig{position:relative;height:170px;margin-top:10px}.fig svg{position:absolute;inset:0;width:100%;height:100%}
+@media(max-width:800px){.ranks{grid-template-columns:1fr}}
+.credit{margin-top:40px;font-size:15px;color:var(--mute)}
+</style>
+<section class="band navyb" id="impact"><div class="wide">
+<h2 class="h-l">The longer record.</h2>
+<p class="lede" style="margin-top:14px">Dr. Molly Pepper assembles the school’s community work, speakers, and honors on the SBA Societal Impact site. A selection from the last two years appears here.</p>
+<div class="tools">
+<div class="seg" role="tablist" id="imSeg">
+<button role="tab" aria-selected="true" data-f="Projects">Community projects</button><button role="tab" aria-selected="false" data-f="Speakers">Speakers</button><button role="tab" aria-selected="false" data-f="Students">Student wins</button><button role="tab" aria-selected="false" data-f="Faculty">Faculty</button><button role="tab" aria-selected="false" data-f="Rankings">Rankings</button><button role="tab" aria-selected="false" data-f="People">In residence</button>
+</div>
+<label class="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5 5"/></svg><span class="small" style="position:absolute;left:-9999px">Search the record</span><input id="q" type="search" placeholder="Search all stories"></label>
+</div>
+<div id="rankBox" hidden>
+<div class="ranks">
+<div class="rk"><h3 style="font-size:20px">U.S. News 2025, part-time MBA.</h3>
+<div class="big"><div>42<span>Overall</span></div><div>16<span>Entrepre­neurship</span></div><div>27<span>Accounting</span></div><div>28<span>Finance</span></div></div></div>
+<div class="rk"><h3 style="font-size:20px">Overall rank, part-time MBA.</h3><p class="small" style="margin:4px 0 0">Lower is better. Ties included.</p><div class="fig"><svg id="spark" role="img" aria-label="Overall rank by year: 2022, 46th. 2023, 57th. 2024, 53rd. 2025, 42nd."></svg></div></div>
+</div>
+</div>
+<div class="list" id="imList" aria-live="polite"></div>
+<p class="credit">Source: <a href="https://blogs.gonzaga.edu/sba-societal-impact/">SBA Societal Impact</a>, assembled by Dr. Molly Pepper. Entries are condensed here.</p>
+</div></section>
+
+<style>
+.event{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:16px;margin-top:44px}
+.ev{background:var(--card);border-radius:28px;padding:clamp(28px,4vw,48px);position:relative;overflow:hidden}
+.ev.main{background:linear-gradient(150deg,#0b2a5c,#041e42 55%,#000);color:#f5f5f7}
+.ev.main::after{content:"";position:absolute;right:-80px;bottom:-80px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(200,16,46,.55),transparent 65%)}
+.ev .d{font-size:15px;font-weight:600;color:#9fb3d9;margin-bottom:12px}
+.ev h3{font-size:clamp(30px,4vw,48px);margin-bottom:14px}.ev p{color:#c8d1e3;max-width:32em}
+.count{display:flex;gap:28px;margin:26px 0 30px;position:relative;z-index:1}
+.count div{font-size:clamp(44px,6vw,72px);font-weight:800;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.count span{display:block;font-size:13px;font-weight:500;color:#9fb3d9;letter-spacing:0;margin-top:6px}
+.ev .btn{position:relative;z-index:1}
+.ev.side h3{font-size:26px}.ev.side p{color:var(--mute)}.ev.side .d{color:var(--mute)}
+@media(max-width:860px){.event{grid-template-columns:1fr}}
+</style>
+<section class="band" id="events"><div class="wide">
+<h2 class="h-l">Save the date.</h2>
+<p class="lede" style="margin-top:14px">Two events on campus in 2027.</p>
+<div class="event">
+<article class="ev main">
+<div class="d">2027 Economics Symposium, Thursday, April 1</div>
+<h3>Debra Whitman, PhD.</h3>
+<p>The AARP Executive Vice President and Chief Public Policy Officer will speak on the economic and policy questions of an aging America, including retirement security, health care costs, and long-term care.</p>
+<div class="count" aria-live="off"><div id="cdD">0<span>Days to go</span></div><div id="cdW">0<span>Weeks</span></div></div>
+<a class="btn" href="https://www.gonzaga.edu/school-of-business-administration/news-events/econ-symp">Buy tickets</a>
+</article>
+<article class="ev side">
+<div class="d">August 6 to 8, 2027</div>
+<h3>Economics Teaching Symposium.</h3>
+<p>The Journal of Economics Teaching holds its 2027 symposium at Gonzaga. K-12 and college educators can propose presentations and sessions on teaching methods.</p>
+<p>Submissions are due Saturday, May 1. Proposals received before April 1 get an early decision.</p>
+</article>
+</div>
+</div></section>
+
+<style>
+.foot{background:var(--alt);padding:56px 0 70px;font-size:13px;color:var(--mute)}
+.foot .row{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:22px}
+.foot h2{font-size:24px;color:var(--ink)}
+.foot .acts{display:flex;gap:12px;flex-wrap:wrap}
+.foot ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:10px 24px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:#1d1d1f;color:#fff;padding:12px 20px;border-radius:980px;font-size:15px;opacity:0;transition:.3s;pointer-events:none;z-index:90}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+<footer class="foot"><div class="wide">
+<div class="row"><h2>Go Zags.</h2>
+<div class="acts"><button class="btn" id="copy">Copy link to this issue</button><button class="btn ghost" id="print">Print</button></div></div>
+<ul>
+<li><a href="https://www.gonzaga.edu/school-of-business-administration">School of Business Administration</a></li>
+<li><a href="https://www.gonzaga.edu/school-of-business-administration/news-events/fall-2026-newsletter">Fall 2026 newsletter, original edition</a></li>
+<li><a href="https://blogs.gonzaga.edu/sba-societal-impact/">SBA Societal Impact</a></li>
+</ul>
+<p style="margin-top:22px">Content from the Fall 2026 SBA newsletter and the SBA Societal Impact site. Gonzaga University, Spokane, Washington.</p>
+</div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<style>
+dialog{border:0;padding:0;border-radius:28px;width:min(680px,calc(100vw - 32px));max-height:calc(100svh - 48px);background:var(--card);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(0,0,0,.45);backdrop-filter:blur(8px)}
+dialog[open]{animation:pop .4s cubic-bezier(.2,.8,.2,1)}@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.97)}}
+.sheet{padding:clamp(28px,5vw,48px)}.sheet .who{font-size:15px;font-weight:600;color:var(--mute);margin-bottom:10px}
+.sheet h3{font-size:clamp(26px,3.4vw,36px);margin-bottom:18px}.sheet p{font-size:18px;line-height:1.55}
+.x{position:absolute;right:16px;top:16px;width:36px;height:36px;border-radius:50%;border:0;background:light-dark(#e8e8ed,#3a3a3c);color:var(--ink);font-size:20px;cursor:pointer}
+@media print{.nav,.scrub,.paddles,.seg,.tools .search,.foot .acts,.hero::before,.cue,.btn{display:none!important}.hero{min-height:0;background:#fff;color:#000}.hero h1{color:#000;-webkit-text-fill-color:#000}.dark,.navyb{background:#fff!important;color:#000!important}.rail{flex-wrap:wrap;overflow:visible}.slide{flex-basis:45%}.more{grid-template-rows:1fr}.band{padding:30px 0;break-inside:avoid}.tile,.card,.item,.panel{break-inside:avoid;border:1px solid #ccc}}
+</style>
+<dialog id="sheet" aria-labelledby="shT"><div class="sheet"><button class="x" id="shX" aria-label="Close">×</button><div class="who" id="shW"></div><h3 id="shT"></h3><div id="shB"></div></div></dialog>
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* 1953 to 2028 scroll moment */
+const scrub=$('.scrub'), yr=$('#year'), bar=$('#bar'), lines=$$('#lines p');
+if(reduce){document.body.classList.add('static');yr.textContent='75 years';}
+else{
+  let ticking=false;
+  const upd=()=>{ticking=false;const r=scrub.getBoundingClientRect(),span=r.height-innerHeight;
+    const p=Math.min(1,Math.max(0,-r.top/(span||1)));
+    yr.textContent=Math.round(1953+75*p);bar.style.width=(p*100)+'%';
+    const k=p<.3?0:p<.78?1:2;lines.forEach((l,i)=>l.classList.toggle('on',i===k));};
+  addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(upd);}},{passive:true});upd();
+}
+
+/* Dean letter */
+$('#moreBtn').addEventListener('click',e=>{const m=$('#more'),o=!m.classList.contains('open');m.classList.toggle('open',o);e.target.setAttribute('aria-expanded',o);e.target.textContent=o?'Show less':'Read the full letter';});
+
+/* Count up numbers once */
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;io.unobserve(en.target);
+  const el=en.target,to=+el.dataset.count,sup=el.querySelector('sup');if(reduce)return;const t0=performance.now();
+  const step=t=>{const k=Math.min(1,(t-t0)/1100),v=Math.round(to*(1-Math.pow(1-k,3)));el.firstChild.nodeValue=v;if(k<1)requestAnimationFrame(step);};requestAnimationFrame(step);}),{threshold:.6});
+$$('[data-count]').forEach(n=>io.observe(n));
+
+/* Excellence cards and sheets */
+const EX=[
+{g:'Students',who:'Tax students',t:'Headed to the Deloitte FanTAXtic national finals.',b:'Gonzaga tax students earned a strong finish in Deloitte’s FanTAXtic Competition. They advance to the national finals against top accounting students from across the country.',u:'https://www.gonzaga.edu/news-events/stories/zags-head-to-deloitte-fantaxtic-competition-national-finals'},
+{g:'Students',who:'Dylan, Isabell, and Vincent',t:'2nd place at the Inland Northwest Venture Capital Competition.',b:'The team placed second overall against student teams from across the region. It also received an Honorable Mention for Best Valuation Method.'},
+{g:'Students',who:'Lily Godkin',t:'2026 Undergraduate Student Excellence Award.',b:'Lily Godkin, president of the Gonzaga University Student SHRM Chapter #5444, received the award from the Northwest Human Resource Management Association (NHRMA).'},
+{g:'Students',who:'Beta Alpha Psi, Iota Delta Chapter',t:'Gold designation for 2025-26.',b:'The national charter recognized the chapter for its operating excellence and performance during the 2025-26 academic year. Congratulations to the officers and Faculty Advisor Jillian LaBelle.'},
+{g:'Alumni',who:'Lindsay Stevenson, Accounting',t:'Vice Chair of the AICPA.',b:'Lindsay Stevenson, a graduate of the SBA Accounting program, serves as Vice Chair of the American Institute of Certified Public Accountants (AICPA). She is expected to become Chair in May 2027, one of the highest leadership positions in the accounting profession.'},
+{g:'Faculty',who:'Dr. Tim Olsen',t:'Best Paper/Presentation at NWARG.',b:'Dr. Olsen won the award at the Fall 2026 Northwest Accounting Research Group conference, hosted by Portland State, for creating Open10K, an open-source financial statement database.'},
+{g:'Faculty',who:'Dr. Molly Pepper',t:'Selected for the IAJU “Being an IP Professor” Program.',b:'Dr. Pepper joins the second cohort of the International Association of Jesuit Universities program (BIPP). It prepares faculty across the Jesuit network to lead learning on the Inspirational Paradigm for Jesuit Business Education.'},
+{g:'Faculty',who:'Dr. Andrew Brajcich, CPA',t:'Appointed to the Washington State Board of Accountancy.',b:'The Jud Regis Endowed Chair of Accounting and Director of Graduate Accounting will serve as a CPA member. The Governor appoints the Board, which regulates certified public accountants and public accounting firms in Washington.'},
+{g:'Faculty',who:'Dr. Yemisi Awotoye and Dr. Dan Stewart',t:'TEDx Spokane speakers for 2027.',b:'Both faculty members were announced as upcoming speakers at TEDx Spokane in 2027.'},
+{g:'Faculty',who:'Dr. Vivek Patil',t:'President-Elect of Colleagues in Jesuit Business Education.',b:'Dr. Patil was named President-Elect of Colleagues in Jesuit Business Education (CJBE).',u:'https://www.gonzaga.edu/news-events/stories/gonzaga-faculty-help-shape-the-future-of-jesuit-business-education',ul:'How Gonzaga faculty help shape Jesuit business education'},
+{g:'Faculty',who:'Dr. Ryan Herzog',t:'Faculty President and member of the Board of Regents.',b:'Dr. Herzog was announced as Faculty President and a member of Gonzaga University’s Board of Regents.'}
+];
+const cards=$('#exCards');
+const drawEx=f=>{cards.innerHTML=EX.map((e,i)=>f==='all'||e.g===f?`<button class="card" data-i="${i}" aria-haspopup="dialog"><div class="who">${esc(e.who)}</div><h3>${esc(e.t)}</h3><span class="plus" aria-hidden="true">+</span></button>`:'').join('');};
+drawEx('all');
+const sheet=$('#sheet');
+const openSheet=(who,t,b,u,ul)=>{$('#shW').textContent=who;$('#shT').textContent=t;$('#shB').innerHTML=`<p>${esc(b)}</p>`+(u?`<p><a href="${esc(u)}">${esc(ul||'Read the full story')}</a></p>`:'');sheet.showModal();};
+cards.addEventListener('click',e=>{const c=e.target.closest('.card');if(!c)return;const x=EX[c.dataset.i];openSheet(x.who,x.t,x.b,x.u,x.ul);});
+$('#shX').addEventListener('click',()=>sheet.close());
+sheet.addEventListener('click',e=>{if(e.target===sheet)sheet.close();});
+const segs=(id,fn)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$(id+' button').forEach(x=>x.setAttribute('aria-selected',x===b));fn(b.dataset.f);});
+segs('#exSeg',drawEx);
+
+/* Engagement rail */
+const G='https://www.gonzaga.edu/__data/assets/image/';
+const EN=[
+{t:'New York Trek.',b:'Twenty-two students visited 15 employers in finance, capital markets, marketing, advertising, and creative work. They met more than 50 alumni at networking events.',img:'assets/ny-trek-google.png',alt:G+'0026/454085/Google.png',a:'Students pose with the Google logo during the New York Trek',gl:'NYC'},
+{t:'Inside Amazon.',b:'Faculty continue to take students on company visits, including Amazon, for a direct look at careers and workplaces.',img:'assets/amazon-visit.png',alt:G+'0018/454122/Amazon-Visit.png',a:'SBA students pose in front of an Amazon building',gl:'Visit'},
+{t:'Legacy and Leadership Dinner.',b:'Students talked with members of the University Board of Regents about leadership, careers, and what a Gonzaga education makes possible.',img:'assets/legacy-dinner.png',alt:G+'0024/454119/Legacy-Dinner25.png',a:'Attendees gather for the Legacy Dinner as a speaker addresses students',gl:'Regents'},
+{t:'The Chapman Lecture.',b:'Steve Gund, CEO of The Gund Company, spoke on leading day to day and face to face, and on making Truly Human Leadership a practice.',u:'https://www.gonzaga.edu/news-events/stories/how-a-lunch-meeting-sparked-a-leadership-movement-at-gonzaga',ul:'How a lunch meeting sparked a leadership movement',gl:'Lecture'},
+{t:'Microsoft, virtually.',b:'With Career &amp; Professional Development, the SBA hosted Gonzaga alumni at Microsoft for a session on internships and full-time recruiting.',gl:'Alumni'},
+{t:'Accounting Career Fair.',b:'Beta Alpha Psi brought about 20 firms and organizations to campus to talk with students about careers in accounting. Student turnout was strong.',gl:'Careers'},
+{t:'MBA-AIE campus immersion.',b:'The MBA in American Indian Entrepreneurship cohort spent a week on campus combining coursework, community engagement, leadership development, cultural experiences, and networking.',gl:'MBA-AIE'}
+];
+const rail=$('#rail');
+rail.innerHTML=EN.map(e=>`<article class="slide"><div class="ph" data-glyph="${esc(e.gl)}">${e.img?`<img src="${e.img}" data-alt="${e.alt}" onerror="imgFail(this)" alt="${esc(e.a)}" loading="lazy">`:''}</div><div class="tx"><h3>${esc(e.t)}</h3><p>${e.b}</p>${e.u?`<p style="margin-top:12px"><a href="${e.u}">${esc(e.ul)}</a></p>`:''}</div></article>`).join('');
+$$('.ph').forEach(p=>{if(!p.querySelector('img'))p.classList.add('noimg');});
+const slides=[...rail.children];let cur=0;
+const go=d=>{cur=Math.max(0,Math.min(slides.length-1,cur+d));rail.scrollTo({left:slides[cur].offsetLeft-slides[0].offsetLeft,behavior:reduce?'auto':'smooth'});};
+const sync=()=>{const x=rail.scrollLeft;cur=slides.reduce((b,s,i)=>Math.abs(s.offsetLeft-slides[0].offsetLeft-x)<Math.abs(slides[b].offsetLeft-slides[0].offsetLeft-x)?i:b,0);$('#prev').disabled=x<10;$('#next').disabled=x>rail.scrollWidth-rail.clientWidth-10;};
+$('#prev').onclick=()=>go(-1);$('#next').onclick=()=>go(1);
+rail.addEventListener('scroll',()=>requestAnimationFrame(sync),{passive:true});
+rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(1);}if(e.key==='ArrowLeft'){e.preventDefault();go(-1);}});
+sync();
+
+/* Societal impact record */
+const IM=[
+{c:'Projects',w:'Pilot year 2025-26',t:'Spokane Entrepreneurship and Empowerment Network.',b:'The SBA and Catholic Charities Eastern Washington launched SEEN with the University of Notre Dame’s Urban Poverty and Business Initiative. Students work with low-income families in Spokane to start and grow small businesses.'},
+{c:'Projects',w:'MIS class project',t:'An AI model for local entrepreneurs.',b:'Students in Dr. Tim Olsen’s class worked with the Spokane Public Library on state Department of Revenue data. They built a large language model that shows entrepreneurs how common each type of business is in Spokane and who the competitors are.'},
+{c:'Projects',w:'Spring 2026',t:'New Venture Lab partners.',b:'Student teams work with Credential Network, Inland Northwest Acupuncture, Boomjam Music & Arts Festival, Ceiba Connections, Bridge NIL, and Modern Dreamers.'},
+{c:'Projects',w:'Spring 2025',t:'Class projects with community partners.',b:'Students consulted for the Corbin Senior Center, Wrightway Beauty, 4am, and AHANA-MEBA. Another class analyzed data for 2nd Harvest, Launch NW, Spokane Humane Society, and Big Brothers Big Sisters of the Inland Northwest. A lean thinking course solved a case for Fastenal.'},
+{c:'Projects',w:'Mozilo internship',t:'A financial model for Hillyard.',b:'Mozilo intern Jacob, mentored by Mozilo Chair Dr. Danielle Xu, modeled the feasibility of a mixed-use development in the Hillyard neighborhood for the Northeast Public Development Authority.'},
+{c:'Projects',w:'September 2024',t:'Coffee to Careers.',b:'The program opened at the Northeast Community Center with seed money from Opportunity Northeast. It supports workforce development for neighborhood youth ages 16 to 24, with help from Wolff Fellows, New Venture Lab students, and Mozilo interns.'},
+{c:'Projects',w:'Gonzaga Sport Consulting Group',t:'Mentoring the next generation.',b:'Dr. John Correia organized two outreach events with a local middle school. Women student leaders mentored the girls’ basketball team, and members visited classrooms from grades 3 through 8 to talk about business, teamwork, and leadership.'},
+{c:'Projects',w:'Opportunity Northeast',t:'Mapping Spokane County.',b:'Faculty research fellow Dr. Vivek Patil mapped social indicators across Spokane County and their links to past city housing policy. His MBA classes work with the Northeast Community Center, and several organizations use the maps.'},
+{c:'Projects',w:'Every school week',t:'Bite2Go.',b:'Faculty and staff deliver Second Harvest food bags to Linwood Elementary School every Wednesday for students who face food insecurity on weekends.'},
+{c:'Projects',w:'VITA, 2022',t:'Free tax help for Spokane.',b:'Eleven students worked 232 hours and completed 281 returns, bringing $252,000 in refunds to Spokane taxpayers.'},
+{c:'Speakers',w:'October 14, 2026',t:'Awkward Conversations.',b:'The student SHRM chapter hosted alumna Morgan Jones, HR Generalist at Pearson Packaging Systems.'},
+{c:'Speakers',w:'April 15, 2026',t:'Six regents return to class.',b:'SBA alumni on the Board of Regents joined a panel moderated by Dean Ken Anderson, taught classes, reviewed résumés, and sat in on Don Hackney’s Business Law class, which many of them took as undergraduates.'},
+{c:'Speakers',w:'April 10, 2026',t:'Careers in MIS and business analytics.',b:'Alumnus Xavier Collantes, principal AI software engineer at AT&T, led a discussion on landing jobs in the current market.'},
+{c:'Speakers',w:'February 19, 2026',t:'Joe Assell, CEO of GOLFTEC.',b:'The co-founder shared his entrepreneurial story and later spoke to an International Management class on franchising, offshoring, and adapting to local business practices.'},
+{c:'Speakers',w:'February 11, 2026',t:'Women in Economics.',b:'Gonzaga President Katia Passerini described how economics and business shaped her path, from consulting for the World Bank and Booz Allen Hamilton to leading in higher education.'},
+{c:'Speakers',w:'November 2025',t:'Scott Maw and Brynn MacLennan.',b:'The former Starbucks CFO and Chipotle board chair spoke with students about his career. SLATE Dental CEO Brynn MacLennan gave the Pigott Entrepreneurship Lecture.'},
+{c:'Speakers',w:'October 29, 2025',t:'Nike’s Chief Supply Chain Officer.',b:'Venkatesh Alagirisamy joined students by Zoom to discuss agility, purpose, and innovation in Nike’s supply chain.'},
+{c:'Speakers',w:'October 13, 2025',t:'The first Chapman Lecture.',b:'Kyle Chapman, President of Barry-Wehmiller, spoke on people-centered leadership in honor of Bob Chapman and the Truly Human Leadership movement.'},
+{c:'Speakers',w:'September 27, 2025',t:'Hogan Program turns 25.',b:'Alumni, students, and community members celebrated 25 years of the Hogan Entrepreneurial Leadership Program with an alumni panel and reception.'},
+{c:'Students',w:'2026',t:'Two FASB Postgraduate Technical Assistants.',b:'Master of Accountancy students Isabella Lee and Noah Rodgers were selected. The Financial Accounting Standards Board chooses only 12 to 14 students nationwide each year.'},
+{c:'Students',w:'April 2026',t:'Two awards for an NFL campaign.',b:'Students led by Dr. Mariella Zavala won Best Community Activation and Best Audience Segmentation at the National Student Advertising Competition in Portland.'},
+{c:'Students',w:'2025-26',t:'Fred Dickson Memorial Award.',b:'The Gonzaga team won the top award in D.A. Davidson’s Student Investment Program, advised by Dr. Bud Barnes.'},
+{c:'Students',w:'2025-26',t:'First at the Inland Northwest Venture Competition.',b:'After 40 hours of due diligence, Gonzaga placed first at the inaugural competition against Whitworth and Boise State. Another team reached the Top 5 at the VCIC West Regional at BYU.'},
+{c:'Students',w:'2025-26',t:'SHRM Outstanding Chapter Award.',b:'The student chapter was recognized for its operations, programs for members and HR students, and growth.'},
+{c:'Students',w:'2026',t:'DECA finalist in Corporate Finance.',b:'Jacob McNab reached the finals at the Collegiate DECA International Career Development Conference in St. Louis.'},
+{c:'Students',w:'Class of 2026',t:'Commencement speakers.',b:'Azer Hunter Angeles Bitanga and Onawa Haynes spoke for the undergraduate and graduate business classes.'},
+{c:'Students',w:'2025-26',t:'Phi Beta Kappa.',b:'Seven economics students were inducted into the nation’s oldest academic honor society.'},
+{c:'Faculty',w:'October 2026',t:'Economic outlook for CPAs.',b:'Dr. Ryan Herzog spoke at the Pacific Tax Institute with the Washington Society of CPAs on debt, markets, and what comes next.'},
+{c:'Faculty',w:'2026',t:'WSCPA Volunteer of the Year.',b:'The Washington Society of CPAs honored accounting instructor Jillian LaBelle for her service and leadership.'},
+{c:'Faculty',w:'2026',t:'Women of Achievement nominee.',b:'YWCA Spokane named Dr. Becky Bull Schaefer one of 63 nominees for her work on ethical leadership, workplace equity, and human dignity.'},
+{c:'Faculty',w:'2025',t:'Best paper, Journal of Jesuit Business Education.',b:'Dr. Vivek Patil won the Rev. Jerry Cavanaugh, S.J. award for an analysis of the journal’s collaboration networks.'},
+{c:'Faculty',w:'Research and service',t:'Renewable energy and Indigenous economies.',b:'Nature Energy listed a paper co-authored by Dr. Dan Stewart among its standout papers of 2024. He also directs an Indigenous student seminar at Stanford’s Hoover Institution.'},
+{c:'Faculty',w:'Teaching and research',t:'Two awards for Dr. Stephanie Van Dellen.',b:'She received a 2024 Emerald Literati Award for a paper on gig worker organizing and the Management and Organizational Behavior Teaching Society’s New Educator Award.'},
+{c:'Rankings',w:'BYU accounting research database',t:'No. 4 in published accounting teaching cases.',b:'The ranking reflects the school’s focus on applied, experiential accounting education.'},
+{c:'Rankings',w:'April 2025',t:'MBA-AIE named Education Program of the Year.',b:'The Native American Finance Officers Association honored the MBA in American Indian Entrepreneurship for furthering business and economic development in Indian Country.'},
+{c:'Rankings',w:'Princeton Review, 2025',t:'Best On-Campus MBA Programs.',b:'The Graduate School of Business Administration was named among the best on-campus MBA programs in the Best Business Schools report.'},
+{c:'Rankings',w:'CollegeTransitions.com, 2025',t:'40 Best Colleges for Accounting.',b:'Gonzaga appeared on the list for the second year in a row.'},
+{c:'People',w:'Executive in Residence',t:'Kevin McQuilkin (’83).',b:'The SBA’s first Executive in Residence, after 35 years in New York investment banking. He teaches finance and mentors students through job placement.'},
+{c:'People',w:'Visiting Executive in Residence',t:'Kimberly Thielman (’91, ’93).',b:'Regional Sales Director for Aegis Living, with more than 30 years in sales and marketing. She mentors students in leadership and strategy.'},
+{c:'People',w:'Visiting Executive in Residence',t:'Linda Underwood.',b:'Senior vice president at Banner Bank. She created Women in Finance, whose first cohort enrolled 18 students.'},
+{c:'People',w:'Visiting Executive in Residence',t:'Todd Ringwood.',b:'A former Fortune 200 leader at Aon, now Principal at PHM Consulting. He leads Gonzaga Leaders of the Future.'},
+{c:'People',w:'Executive in Residence',t:'Jabez LeBret.',b:'A Gonzaga alumnus, author of three books on legal marketing, and founder of several ventures in media, real estate, and education.'},
+{c:'People',w:'Executive in Residence',t:'Ed Reese.',b:'Principal at Sixth Man Marketing and co-founder of Local U. He teaches digital marketing.'},
+{c:'People',w:'Visiting Executive in Residence',t:'Ray Eby.',b:'Former president of 3M’s Personal Safety Division and former CEO of Innovations in Nutrition and Wellness.'},
+{c:'People',w:'Visiting Executive in Residence',t:'Brian Wellinghoff.',b:'Senior director of leadership and outreach at Barry-Wehmiller. He leads SBA faculty and staff through the Humanistic Leadership Academy.'}
+];
+let imF='Projects';const list=$('#imList'),q=$('#q'),rankBox=$('#rankBox');
+const drawIm=()=>{const s=q.value.trim().toLowerCase();
+  const rows=IM.filter(x=>s?(x.t+' '+x.b+' '+x.w).toLowerCase().includes(s):x.c===imF);
+  rankBox.hidden=!!s||imF!=='Rankings';if(!rankBox.hidden)drawSpark();
+  list.innerHTML=rows.length?rows.map(x=>`<article class="item"><div class="when">${esc(x.w)}</div><h3>${esc(x.t)}</h3><p>${esc(x.b)}</p></article>`).join(''):`<p class="empty">No stories match “${esc(q.value)}”. Try a name, a company, or a year.</p>`;};
+segs('#imSeg',f=>{imF=f;q.value='';drawIm();});
+q.addEventListener('input',drawIm);
+
+/* Rank sparkline, inverted so a better rank sits higher */
+const sp=$('#spark');const D=[[2022,46],[2023,57],[2024,53],[2025,42]];
+function drawSpark(){const W=sp.clientWidth,H=sp.clientHeight;if(!W)return;const pl=28,pr=28,pt=28,pb=26;
+  const x=i=>pl+i*(W-pl-pr)/(D.length-1),y=v=>pt+(v-38)/(60-38)*(H-pt-pb);
+  const pts=D.map((d,i)=>`${x(i)},${y(d[1])}`).join(' ');
+  sp.innerHTML=`<polyline points="${pts}" fill="none" stroke="#8fc1ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`+
+  D.map((d,i)=>`<circle cx="${x(i)}" cy="${y(d[1])}" r="${i===3?6:4}" fill="${i===3?'#ff4d63':'#8fc1ff'}"/><text x="${x(i)}" y="${y(d[1])-12}" text-anchor="middle" fill="#f5f5f7" font-size="14" font-weight="700">${d[1]}</text><text x="${x(i)}" y="${H-6}" text-anchor="middle" fill="#b4bdd0" font-size="12">${d[0]}</text>`).join('');}
+const ro=new ResizeObserver(()=>{if(!rankBox.hidden)drawSpark();});ro.observe(sp);
+drawIm();
+
+/* Countdown to April 1, 2027 */
+const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate()),ev=new Date(2027,3,1);
+const days=Math.max(0,Math.round((ev-today)/864e5));
+$('#cdD').firstChild.nodeValue=days;$('#cdW').firstChild.nodeValue=Math.floor(days/7);
+
+/* Active section in nav */
+const navA=$$('.nav ul a');const so=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)navA.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id));}),{rootMargin:'-45% 0px -50% 0px'});
+$$('section[id]').forEach(s=>so.observe(s));
+
+/* Footer actions */
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2200);};
+$('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(location.href.split('#')[0]);toast('Link copied');}catch(e){toast('Copy the address from your browser bar');}});
+$('#print').addEventListener('click',()=>{try{print();}catch(e){toast('Use your browser’s Print command');}});
+}
+</script>
+</body>
+</html>
